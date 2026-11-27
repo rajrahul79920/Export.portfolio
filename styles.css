@@ -392,18 +392,30 @@ html:not(.js) .ground__view, .no-motion .ground__view { overflow-x: auto; }
   background: radial-gradient(ellipse at 50% 30%, #c9bfa6, #8e866f);
 }
 .focus__photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1) sepia(.25) contrast(1.05); }
-.focus__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 80px); margin-top: clamp(60px, 8vw, 110px); }
+.focus__cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(30px, 5vw, 80px); margin-top: clamp(60px, 8vw, 110px); align-items: start; }
 .focus__skills { margin-top: 18px; color: var(--ink-dim); font-size: 15px; line-height: 1.8; }
-.timeline__row { display: grid; grid-template-columns: 140px 1fr; gap: 2px 20px; padding: 15px 0; border-bottom: 1px solid var(--line); }
-.timeline__row:first-child { border-top: 1px solid var(--line); }
+.focus__skills-list { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.focus__skill-group dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); margin-bottom: 3px; }
+.focus__skill-group dd { color: var(--ink-dim); font-size: 14.5px; line-height: 1.65; }
+.focus__label-gap { margin-top: 40px; }
+.focus__label-timeline { margin-bottom: 18px; }
+.focus__achievements { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-dim); font-size: 14.5px; line-height: 1.6; }
+.focus__achievements li { position: relative; padding-left: 16px; }
+.focus__achievements li::before { content: "—"; position: absolute; left: 0; color: var(--ink-faint); }
+.timeline__row { display: grid; grid-template-columns: 150px 1fr; gap: 2px 20px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.timeline__row:first-of-type { border-top: 1px solid var(--line); }
 .timeline__date { font-size: 13px; color: var(--ink-dim); grid-row: span 2; padding-top: 3px; }
 .timeline__role { font-weight: 600; }
 .timeline__org { font-size: 14px; color: var(--ink-dim); }
+.timeline__bullets { grid-column: 2; margin-top: 12px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; line-height: 1.55; color: var(--ink-dim); }
+.timeline__bullets li { position: relative; padding-left: 14px; }
+.timeline__bullets li::before { content: "•"; position: absolute; left: 0; color: var(--ink-faint); }
 @media (max-width: 800px) {
   .focus__grid, .focus__cols { grid-template-columns: 1fr; }
   .focus__photo { max-width: 360px; }
   .timeline__row { grid-template-columns: 1fr; }
   .timeline__date { grid-row: auto; }
+  .timeline__bullets { grid-column: 1; }
 }
 
 /* ---------- PROCESS ---------- */
